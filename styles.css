@@ -1,0 +1,15 @@
+﻿/* colors */
+:root {
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --ink: #28362e;
+  --green: #315a43;
+}
+/* base */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+/* navbar */
+.site-header { background: var(--surface); border-bottom: 1px solid #e9ece6; padding: 14px 4%; }
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 24px 4%; }
+/* footer */
+.site-footer { border-top: 1px solid #e9ece6; padding: 18px 4%; text-align: center; }
