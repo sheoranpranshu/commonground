@@ -3,34 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CommonGround — Community Bulletin Board</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="CommonGround: an interactive community bulletin board for local updates, events, requests, and discussions.">
+  <title>CommonGround â€” Community Bulletin Board</title>
+    <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <!-- navbar -->
-  <header class="site-header">
-    <div class="topbar">
-      <a class="brand" href="#top">commonground</a>
+  <div class="app-shell">
+    <!-- navbar -->
+    <header class="site-header">
+      <div class="topbar">
+        <button type="button" class="hamburger-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">â˜°</button>
+
+        <a class="brand" href="#top" onclick="navigate('home'); return false;">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>common<span class="brand-light">ground</span></span></a>
+
+        <label class="search-box" for="globalSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input id="globalSearch" type="search" placeholder="Search posts, categories, tags, or authors..." autocomplete="off">
+        </label>
+
+        <div id="headerAccount" class="header-account"></div>
+      </div>
+    </header>
+
+    <!-- layout -->
+    <div class="layout">
+      <aside class="left-sidebar" id="leftSidebar" aria-label="Sidebar navigation">
+        <nav class="sidebar-section" aria-label="Main menu">
+          <p class="sidebar-label">MENU</p>
+          <button type="button" class="nav-item active" data-nav="home" onclick="navigate('home')">Community feed</button>
+          <button type="button" class="nav-item" data-nav="my-posts" onclick="navigate('my-posts')">My posts</button>
+          <button type="button" class="nav-item" data-nav="profile" onclick="navigate('profile')">My profile</button>
+          <button type="button" class="nav-item" id="adminNavBtn" data-nav="admin" onclick="navigate('admin')" hidden>Moderation</button>
+        </nav>
+
+        <nav class="sidebar-section" aria-label="Categories">
+          <p class="sidebar-label">CATEGORIES</p>
+          <button type="button" class="category-nav active" data-category="All topics" onclick="chooseCategory('All topics')">
+            <span class="category-dot all-dot"></span> All topics
+          </button>
+          <button type="button" class="category-nav" data-category="Announcements" onclick="chooseCategory('Announcements')">
+            <span class="category-dot announcement-dot"></span> Announcements
+          </button>
+          <button type="button" class="category-nav" data-category="Events" onclick="chooseCategory('Events')">
+            <span class="category-dot event-dot"></span> Events
+          </button>
+          <button type="button" class="category-nav" data-category="Help & requests" onclick="chooseCategory('Help & requests')">
+            <span class="category-dot help-dot"></span> Help &amp; requests
+          </button>
+          <button type="button" class="category-nav" data-category="Recommendations" onclick="chooseCategory('Recommendations')">
+            <span class="category-dot recommend-dot"></span> Recommendations
+          </button>
+          <button type="button" class="category-nav" data-category="Lost & found" onclick="chooseCategory('Lost & found')">
+            <span class="category-dot lost-dot"></span> Lost &amp; found
+          </button>
+          <button type="button" class="category-nav" data-category="General" onclick="chooseCategory('General')">
+            <span class="category-dot general-dot"></span> General
+          </button>
+        </nav>
+      </aside>
+
+      <!-- main -->
+      <main class="main-content" id="mainContent"></main>
     </div>
-  </header>
-  <!-- layout -->
-  <div class="layout">
-    <aside class="left-sidebar">
-      <nav aria-label="Main menu">
-        <p>MENU</p>
-        <button type="button">Community feed</button>
+
+    <!-- footer -->
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <span>CommonGround Community Bulletin Board</span>
+        <span>Â·</span>
+        <a href="#top">Back to top â†‘</a>
       </nav>
-    </aside>
-    <main class="main-content" id="mainContent">
-      <section class="welcome-strip">
-        <h1>Good things happen when we connect.</h1>
-        <p>Share local updates, post questions, and join discussions.</p>
-      </section>
-    </main>
+    </footer>
   </div>
-  <!-- footer -->
-  <footer class="site-footer">
-    <nav class="footer-nav"><a href="#top">Back to top</a></nav>
-  </footer>
+
+  <!-- modal -->
+  <dialog id="appDialog" class="modal" aria-labelledby="modalTitle"></dialog>
+
+  <!-- toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+
