@@ -1,4 +1,4 @@
-﻿// CommonGround bulletin board
+// CommonGround bulletin board
 
 // state
 const STORAGE_KEYS = {
@@ -128,7 +128,7 @@ function ensureStarterData() {
   const demoModerator = {
     id: 'user_demo_moderator',
     name: 'Community Moderator',
-    email: 'moderator@community.demo',
+    email: 'pranshu@gmail.com',
     password: 'demo1234',
     bio: 'Helping keep our community welcoming and useful.',
     role: 'admin',
@@ -479,7 +479,7 @@ function renderAdminPage() {
         <div class="moderation-row">
           <div class="moderation-copy">
             <strong>${escapeHTML(report.postTitle || 'Untitled post')}</strong>
-            <small>${escapeHTML(report.reason)} Â· Reported by ${escapeHTML(report.reporterName || 'Member')}</small>
+            <small>${escapeHTML(report.reason)} · Reported by ${escapeHTML(report.reporterName || 'Member')}</small>
           </div>
           <div class="moderation-actions">
             <button type="button" class="tiny-button" onclick="openPost('${report.postId}')">View</button>
@@ -494,7 +494,7 @@ function renderAdminPage() {
     <div class="moderation-row">
       <div class="moderation-copy">
         <strong>${escapeHTML(post.title)}</strong>
-        <small>${escapeHTML(post.authorName)} Â· ${escapeHTML(post.category)} Â· ${escapeHTML(post.status)}</small>
+        <small>${escapeHTML(post.authorName)} · ${escapeHTML(post.category)} · ${escapeHTML(post.status)}</small>
       </div>
       <div class="moderation-actions">
         <button type="button" class="tiny-button" onclick="openPost('${post.id}')">View</button>
@@ -590,7 +590,7 @@ function renderPostList(list, emptyTitle, emptyText) {
 
 function postCardHTML(post) {
   const isLiked = Boolean(currentUser && (post.likes || []).includes(currentUser.id));
-  const previewBody = post.body.length > 240 ? post.body.slice(0, 240) + 'â€¦' : post.body;
+  const previewBody = post.body.length > 240 ? post.body.slice(0, 240) + '…' : post.body;
   const tagsHTML = (post.tags || [])
     .map(tag => `<button type="button" class="post-tag" onclick="searchForTag('${escapeHTML(tag)}')">#${escapeHTML(tag)}</button>`)
     .join('');
@@ -609,11 +609,11 @@ function postCardHTML(post) {
         <div class="post-avatar" style="background:${getAvatarColor(post.authorId)}">${escapeHTML(getInitials(post.authorName))}</div>
         <div class="post-author">
           <strong>${escapeHTML(post.authorName)}</strong>
-          <small>${timeAgo(post.createdAt)}${post.updatedAt ? ' Â· edited' : ''}</small>
+          <small>${timeAgo(post.createdAt)}${post.updatedAt ? ' · edited' : ''}</small>
         </div>
         <span class="post-category">${escapeHTML(post.category)}</span>
         <div class="post-menu">
-          <button type="button" class="post-menu-button" aria-label="Post options" aria-expanded="${menuOpen}" onclick="togglePostMenu(event, '${post.id}')">Â·Â·Â·</button>
+          <button type="button" class="post-menu-button" aria-label="Post options" aria-expanded="${menuOpen}" onclick="togglePostMenu(event, '${post.id}')">···</button>
           ${menuOpen ? `<div class="post-menu-dropdown" role="menu">${menuItemsHTML}</div>` : ''}
         </div>
       </header>
@@ -626,10 +626,10 @@ function postCardHTML(post) {
 
       <footer class="post-footer">
         <button type="button" class="post-action ${isLiked ? 'active' : ''}" onclick="toggleLike('${post.id}')">
-          <span>${isLiked ? 'â™¥' : 'â™¡'}</span> ${(post.likes || []).length} likes
+          <span>${isLiked ? '♥' : '♡'}</span> ${(post.likes || []).length} likes
         </button>
         <button type="button" class="post-action" onclick="openPost('${post.id}')">
-          <span>â–¢</span> ${(post.comments || []).length} comments
+          <span>▢</span> ${(post.comments || []).length} comments
         </button>
       </footer>
     </article>
@@ -652,7 +652,7 @@ function openAuthModal(mode = 'login', message = '') {
         <div class="modal-kicker">${isSignup ? 'CREATE ACCOUNT' : 'WELCOME BACK'}</div>
         <h2 id="modalTitle">${isSignup ? 'Join CommonGround' : 'Log in'}</h2>
       </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">Ã—</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">×</button>
     </div>
 
     ${message ? `<p class="modal-note">${escapeHTML(message)}</p>` : ''}
@@ -682,7 +682,7 @@ function openAuthModal(mode = 'login', message = '') {
     ${!isSignup ? `
       <div class="auth-demo">
         <strong>Demo Moderator Account:</strong><br>
-        Email: moderator@community.demo | Password: demo1234<br>
+        Email: pranshu@gmail.com | Password: demo1234<br>
         <button type="button" class="inline-link" onclick="fillDemoLogin()">Fill demo details</button>
       </div>` : ''}
 
@@ -698,7 +698,7 @@ function openAuthModal(mode = 'login', message = '') {
 }
 
 function fillDemoLogin() {
-  document.getElementById('authEmail').value = 'moderator@community.demo';
+  document.getElementById('authEmail').value = 'pranshu@gmail.com';
   document.getElementById('authPassword').value = 'demo1234';
 }
 
@@ -802,7 +802,7 @@ function openCreateModal(defaultCategory = '') {
         <div class="modal-kicker">NEW CONTRIBUTION</div>
         <h2 id="modalTitle">Create a post</h2>
       </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">Ã—</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">×</button>
     </div>
 
     <form id="postForm" class="form-grid">
@@ -893,7 +893,7 @@ function openPost(id) {
           <div class="comment-avatar">${escapeHTML(getInitials(comment.authorName))}</div>
           <div class="comment-bubble">
             <strong>${escapeHTML(comment.authorName)}</strong>
-            <small> Â· ${timeAgo(comment.createdAt)}</small>
+            <small> · ${timeAgo(comment.createdAt)}</small>
             <p>${escapeHTML(comment.text)}</p>
             ${currentUser && (currentUser.id === comment.authorId || isAdmin())
               ? `<button type="button" class="inline-link" onclick="deleteComment('${post.id}', '${comment.id}')">Delete</button>`
@@ -906,17 +906,17 @@ function openPost(id) {
   openModal(`
     <div class="modal-header">
       <div>
-        <div class="modal-kicker">${escapeHTML(post.category.toUpperCase())} Â· ${timeAgo(post.createdAt)}</div>
+        <div class="modal-kicker">${escapeHTML(post.category.toUpperCase())} · ${timeAgo(post.createdAt)}</div>
         <h2 id="modalTitle">${escapeHTML(post.title)}</h2>
       </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">Ã—</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">×</button>
     </div>
 
     <div class="post-topline" style="margin-bottom:14px">
       <div class="post-avatar" style="background:${getAvatarColor(post.authorId)}">${escapeHTML(getInitials(post.authorName))}</div>
       <div class="post-author">
         <strong>${escapeHTML(post.authorName)}</strong>
-        <small>${fullDate(post.createdAt)}${post.updatedAt ? ' Â· edited' : ''}</small>
+        <small>${fullDate(post.createdAt)}${post.updatedAt ? ' · edited' : ''}</small>
       </div>
     </div>
 
@@ -927,11 +927,11 @@ function openPost(id) {
     </div>
 
     <div class="modal-actions modal-divider-actions">
-      <button type="button" class="button button-soft" onclick="toggleLike('${post.id}', true)">${isLiked ? 'â™¥ Liked' : 'â™¡ Like'} Â· ${(post.likes || []).length}</button>
+      <button type="button" class="button button-soft" onclick="toggleLike('${post.id}', true)">${isLiked ? '♥ Liked' : '♡ Like'} · ${(post.likes || []).length}</button>
       ${canManage(post)
         ? `<button type="button" class="button button-soft" onclick="editPost('${post.id}')">Edit</button>
            <button type="button" class="button button-danger" onclick="deletePost('${post.id}')">Delete</button>`
-        : `<button type="button" class="button button-soft" onclick="reportPost('${post.id}')">âš‘ Report</button>`}
+        : `<button type="button" class="button button-soft" onclick="reportPost('${post.id}')">⚑ Report</button>`}
     </div>
 
     <div class="comment-section">
@@ -971,7 +971,7 @@ function editPost(id) {
         <div class="modal-kicker">UPDATE POST</div>
         <h2 id="modalTitle">Edit post</h2>
       </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">Ã—</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">×</button>
     </div>
 
     <form id="editPostForm" class="form-grid">
@@ -1119,7 +1119,7 @@ function reportPost(id) {
         <div class="modal-kicker">REPORT CONTENT</div>
         <h2 id="modalTitle">Report this post</h2>
       </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">Ã—</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">×</button>
     </div>
     <p class="modal-note">Your report will be sent to the moderator for review.</p>
     <form id="reportForm" class="form-grid" style="margin-top:12px">
@@ -1212,7 +1212,7 @@ function openEditProfile() {
         <div class="modal-kicker">PROFILE</div>
         <h2 id="modalTitle">Edit profile</h2>
       </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">Ã—</button>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close" onclick="closeModal()">×</button>
     </div>
     <form id="profileForm" class="form-grid">
       <div class="form-field full">
@@ -1304,4 +1304,3 @@ function initialize() {
 }
 
 initialize();
-
