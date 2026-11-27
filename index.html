@@ -1,11 +1,12 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CommonGround: an interactive community bulletin board for local updates, events, requests, and discussions.">
-  <title>CommonGround â€” Community Bulletin Board</title>
-    <link rel="stylesheet" href="styles.css">
+  <title>CommonGround — Community Bulletin Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23315a43'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23edf2e8'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23edf2e8' opacity='.8'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23edf2e8' opacity='.6'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23edf2e8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -13,11 +14,15 @@
     <!-- navbar -->
     <header class="site-header">
       <div class="topbar">
-        <button type="button" class="hamburger-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">â˜°</button>
+        <button type="button" class="hamburger-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">☰</button>
 
         <a class="brand" href="#top" onclick="navigate('home'); return false;">
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-          <span>common<span class="brand-light">ground</span></span></a>
+          <span class="brand-text">
+            <span class="brand-name">common<span class="brand-light">ground</span></span>
+            <span class="brand-sub">Community Bulletin Board</span>
+          </span>
+        </a>
 
         <label class="search-box" for="globalSearch">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -76,8 +81,8 @@
     <footer class="site-footer">
       <nav class="footer-nav" aria-label="Footer navigation">
         <span>CommonGround Community Bulletin Board</span>
-        <span>Â·</span>
-        <a href="#top">Back to top â†‘</a>
+        <span>·</span>
+        <a href="#top">Back to top ↑</a>
       </nav>
     </footer>
   </div>
@@ -89,4 +94,3 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
-
